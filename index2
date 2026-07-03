@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIEF, PLEASE.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0A0A0A;--bone:#F5F1E8;--rust:#FF4405;--lime:#D7FF3D;
+    --concrete:#1B1B18;--steel:#332F28;--muted:#8A8578;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--void);color:var(--bone);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+  .disp{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:0.01em;line-height:0.95;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  section{padding:130px 8vw;}
+  .btn{display:inline-block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.14em;padding:16px 30px;border:1px solid var(--bone);cursor:pointer;transition:background .15s,color .15s;}
+  .btn:hover{background:var(--bone);color:var(--void);}
+  .btn.solid{background:var(--rust);border-color:var(--rust);color:var(--void);}
+  .btn.solid:hover{background:transparent;color:var(--rust);}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 8vw;background:transparent;transition:background .25s,border-color .25s;
+    border-bottom:1px solid transparent;
+  }
+  nav.solid{background:rgba(10,10,10,0.9);border-bottom:1px solid var(--steel);backdrop-filter:blur(6px);}
+  .nav-logo{font-family:'Anton',sans-serif;font-size:17px;text-transform:uppercase;}
+  .nav-logo .dot{color:var(--rust);}
+  .nav-cta{font-size:11px;padding:11px 18px;}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;}
+  .noise-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(245,241,232,0.035) 1px,transparent 1px);background-size:26px 26px;pointer-events:none;}
+  .hero-eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--rust);margin-bottom:26px;}
+  .hero-word{font-size:min(16vw,168px);color:var(--bone);}
+  .hero-word .dot{color:var(--rust);}
+  .hero-cryptic{margin-top:30px;font-family:'Space Mono',monospace;font-style:italic;font-size:16px;color:var(--muted);max-width:480px;}
+  .hero-ctas{display:flex;gap:16px;margin-top:52px;flex-wrap:wrap;justify-content:center;}
+  .scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.24em;color:var(--muted);}
+
+  /* ---------- TEASER STATEMENT ---------- */
+  .statement{text-align:center;padding:100px 10vw;}
+  .statement .l1{font-size:min(8vw,46px);color:var(--muted);}
+  .statement .l2{font-size:min(8vw,46px);color:var(--bone);}
+  .statement .l3{font-size:min(8vw,46px);color:var(--rust);}
+
+  /* ---------- FOMO TEASE ---------- */
+  .fomo-section{text-align:center;background:var(--concrete);border-top:1px solid var(--steel);border-bottom:1px solid var(--steel);}
+  .flap-board{display:flex;justify-content:center;gap:12px;margin:36px 0 20px;}
+  .flap{width:86px;height:114px;background:var(--void);border:1px solid var(--steel);position:relative;overflow:hidden;}
+  .flap-digit{font-family:'Space Mono',monospace;font-weight:700;font-size:76px;color:var(--lime);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .fomo-caption{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.2em;color:var(--muted);}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{text-align:center;padding:150px 8vw;}
+  .final-cta h2{font-size:min(9vw,64px);}
+  .final-cta .sub{margin-top:18px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.1em;color:var(--rust);}
+  .final-ctas{display:flex;gap:18px;justify-content:center;margin-top:48px;flex-wrap:wrap;}
+  .final-note{margin-top:30px;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.08em;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 8vw 40px;border-top:1px solid var(--steel);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+  footer .f-logo{font-family:'Anton',sans-serif;font-size:15px;}
+  footer .f-logo .dot{color:var(--rust);}
+  footer .f-links{display:flex;gap:22px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--muted);}
+  footer .f-links a:hover{color:var(--rust);}
+  footer .f-copy{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);width:100%;margin-top:16px;}
+
+  @media(max-width:700px){
+    .flap{width:56px;height:76px;}
+    .flap-digit{font-size:48px;}
+  }
+</style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="nav-logo">BRIEF, PLEASE<span class="dot">.</span></div>
+    <a href="#join" class="btn solid nav-cta">Register</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="noise-grid"></div>
+    <div class="hero-eyebrow">SOMETHING'S COMING TO BENGALURU</div>
+    <h1 class="disp hero-word">BRIEF,<br>PLEASE<span class="dot">.</span></h1>
+    <div class="hero-cryptic">"You don't pitch the panel. You pitch The Feed."</div>
+    <div class="hero-ctas">
+      <a href="https://form.jotform.com/261836240321045" target="_blank" rel="noopener" class="btn solid">Apply To Pitch</a>
+      <a href="https://form.jotform.com/261837045060049" target="_blank" rel="noopener" class="btn">Join The Feed</a>
+    </div>
+    <div class="scroll-cue">SCROLL &darr;</div>
+  </section>
+
+  <!-- TEASER STATEMENT -->
+  <section class="statement">
+    <div class="disp l1">NOT THE BEST IDEA.</div>
+    <div class="disp l2">THE ONE THAT GETS</div>
+    <div class="disp l3">PEOPLE BEST.</div>
+  </section>
+
+  <!-- FOMO TEASE -->
+  <section class="fomo-section">
+    <div class="mono" style="font-size:12px;letter-spacing:0.24em;color:var(--rust);margin-bottom:20px;">THE FOMO METER</div>
+    <div class="flap-board" id="flapBoard">
+      <div class="flap"><div class="flap-digit" data-final="7">0</div></div>
+      <div class="flap"><div class="flap-digit" data-final="4">0</div></div>
+    </div>
+    <div class="fomo-caption">IT NEVER LIES. YOU'LL SEE.</div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="join">
+    <div class="disp" style="font-size:12px;letter-spacing:0.28em;color:var(--rust);margin-bottom:20px;font-family:'Space Mono',monospace;text-transform:uppercase;">SEASON ONE — SEATS ARE LIMITED</div>
+    <h2 class="disp">PITCH. OR VOTE.<br>YOUR CALL.</h2>
+    <div class="sub">HUNDREDS APPLY. FEW MAKE THE TABLE.</div>
+    <div class="final-ctas">
+      <a href="https://form.jotform.com/261836240321045" target="_blank" rel="noopener" class="btn solid">Apply To Pitch</a>
+      <a href="https://form.jotform.com/261837045060049" target="_blank" rel="noopener" class="btn">Join The Feed — Free</a>
+    </div>
+    <div class="final-note">APPLICATIONS CLOSE [DATE]</div>
+  </section>
+
+  <footer>
+    <div class="f-logo">BRIEF, PLEASE<span class="dot">.</span></div>
+    <div class="f-links">
+      <a href="https://instagram.com/briefpleasee" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="f-copy">&copy; SEASON ONE — BENGALURU.</div>
+  </footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 40){ nav.classList.add('solid'); } else { nav.classList.remove('solid'); }
+  });
+
+  document.querySelectorAll('.flap-digit').forEach(function(el, i){
+    var final = el.getAttribute('data-final');
+    var count = 0;
+    var maxTicks = 14 + i * 4;
+    var speed = 70;
+    var interval = setInterval(function(){
+      count++;
+      if(count >= maxTicks){
+        el.textContent = final;
+        clearInterval(interval);
+      } else {
+        el.textContent = Math.floor(Math.random()*10);
+      }
+    }, speed);
+  });
+</script>
+
+</body>
+</html>
